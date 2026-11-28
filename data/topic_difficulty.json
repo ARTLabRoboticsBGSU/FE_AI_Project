@@ -11,11 +11,11 @@
   {
     "topic": "Electrical Fundamentals",
     "domain": "unknown",
-    "count": 19,
+    "count": 20,
     "avg_seconds": 43.20765,
     "median_seconds": 23.744833999999997,
-    "raw_score": 129.4385515694251,
-    "difficulty_norm": 0.3885200793754458
+    "raw_score": 131.54665990630045,
+    "difficulty_norm": 0.3948477337600481
   },
   {
     "topic": "Digital Electronics",
@@ -29,11 +29,11 @@
   {
     "topic": "Electromagnetism & AC Systems",
     "domain": "unknown",
-    "count": 4,
-    "avg_seconds": 0.0,
-    "median_seconds": 0.0,
-    "raw_score": 0.0,
-    "difficulty_norm": 0.0
+    "count": 7,
+    "avg_seconds": 22.376662500000002,
+    "median_seconds": 22.376662500000002,
+    "raw_score": 46.530961566649374,
+    "difficulty_norm": 0.13966637189689257
   },
   {
     "topic": "Robotics Fundamentals",
@@ -65,11 +65,11 @@
   {
     "topic": "Other",
     "domain": "unknown",
-    "count": 88,
-    "avg_seconds": 3.0313773636363637,
-    "median_seconds": 1.09337,
-    "raw_score": 13.606750684800911,
-    "difficulty_norm": 0.04084174144412694
+    "count": 92,
+    "avg_seconds": 4.021859666666667,
+    "median_seconds": 1.3584494999999999,
+    "raw_score": 18.22947908666686,
+    "difficulty_norm": 0.054717227409069764
   },
   {
     "topic": "Passive Components",
@@ -83,11 +83,11 @@
   {
     "topic": "Sensors",
     "domain": "unknown",
-    "count": 10,
+    "count": 11,
     "avg_seconds": 21.392656,
     "median_seconds": 17.131345,
-    "raw_score": 51.297348695001695,
-    "difficulty_norm": 0.15397306092414348
+    "raw_score": 53.15875315102716,
+    "difficulty_norm": 0.159560214042254
   },
   {
     "topic": "Electrical/electronics Fundamentals",

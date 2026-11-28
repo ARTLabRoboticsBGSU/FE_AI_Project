@@ -69,10 +69,10 @@ def main():
 
         # Try using Streamlit's switch_page when available
         # Redirect with the session id so the main app can pick it up on load
-        target = "/?sid=" + sid
+        target = f"/?sid={sid}&course={course}"
         if hasattr(st, "switch_page"):
             try:
-                st.switch_page("pages/01_coding_companion.py")
+                st.switch_page(f"pages/{course.lower()}.py")
                 return
             except Exception:
                 pass

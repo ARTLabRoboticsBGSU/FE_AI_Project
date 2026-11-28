@@ -197,6 +197,11 @@ except Exception:
 selected_course = st.radio('Choose your course: ', options=course_options, index=idx, horizontal=True)
 st.session_state['selected_course_tab'] = selected_course
 
+# Keep the URL aligned with the selected course.
+if st.session_state.get("_course_page") != selected_course:
+  st.switch_page(f"pages/{selected_course.lower()}.py")
+  st.stop()
+
 # Update the system prompt in session messages to match the selected course
 try:
   if 'messages' in st.session_state and isinstance(st.session_state['messages'], list) and len(st.session_state['messages']) > 0:

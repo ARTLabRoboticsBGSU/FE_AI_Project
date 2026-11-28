@@ -188,5 +188,15 @@
     "response": "Hi there! Welcome to our ROBO and Automation tutoring session!\n\nI'm thrilled to help you design a home automation system! To get started, can you tell me what specific aspect of the system you'd like to focus on? Are you interested in:\n\n1. Integrating sensors to monitor temperature, humidity, or light levels?\n2. Controlling lighting systems, thermostats, or security cameras?\n3. Automating tasks using actuators (e.g., door openers, water pumps)?\n4. Something else?\n\nLet me know, and we'll break do",
     "subtopic": "Types of Sensors",
     "misconception": false
+  },
+  {
+    "timestamp": "2026-11-28T17:02:46.813561+00:00",
+    "session_id": "2ac33c6a-e16b-4bde-a4e0-fa0024460195",
+    "course": "ROBO",
+    "topic": "Sensors",
+    "prompt": "What is a Robot?",
+    "response": "I'm thrilled to be your FE-AI Assistant for ROBO!\n\nWelcome to our learning journey! A robot is an incredible machine that can perform various tasks, interact with its environment, and even learn from its experiences. To understand robots, let's break it down to its core components:\n\n1. **Hardware**: A robot consists of physical parts, such as sensors, actuators, and a power source. Think of it like a computer, but instead of processing information on a screen, a robot processes information about",
+    "subtopic": "Types of Sensors",
+    "misconception": false
   }
 ]

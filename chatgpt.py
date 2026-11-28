@@ -78,10 +78,13 @@ load_dotenv(override=True)
 # Restore session from `sid` query param when present (or from localStorage via redirect)
 try:
     from lib import sessions
-    params = st.experimental_get_query_params()
-    sid_list = params.get("sid") or params.get("session_id")
-    if sid_list:
-        sid = sid_list[0]
+    params = st.query_params
+    sid = params.get("sid") or params.get("session_id")
+    course_param = str(params.get("course") or "").upper()
+    if course_param in {"ECE", "ROBO", "SYE"}:
+        st.session_state["course"] = course_param
+        st.session_state["selected_course_tab"] = course_param
+    if sid:
         s = sessions.get_session(sid)
         if s:
             st.session_state["user"] = s.get("user")
@@ -340,11 +343,20 @@ def home():
     to support student success in programming, projects, exam preparation, interview practice, code execution, and AI model comparison.
     """)
 
-    # Single-module app: immediately open the Coding Companion (only page supported)
+    # Open the course-specific route while keeping the shared Coding Companion implementation.
+    course = str(
+        st.session_state.get("selected_course_tab")
+        or st.session_state.get("course")
+        or "ECE"
+    ).upper()
+    if course not in {"ECE", "ROBO", "SYE"}:
+        course = "ECE"
+    course_page = f"pages/{course.lower()}.py"
+
     try:
         st.session_state.cur_page = "coding_companion"
         if hasattr(st, "switch_page"):
-            st.switch_page("pages/01_coding_companion.py")
+            st.switch_page(course_page)
             return
     except Exception:
         # Fallback UI when switch_page is unavailable — provide a button to continue
@@ -353,7 +365,7 @@ def home():
             try:
                 st.session_state.cur_page = "coding_companion"
                 if hasattr(st, "switch_page"):
-                    st.switch_page("pages/01_coding_companion.py")
+                    st.switch_page(course_page)
                     return
                 else:
                     st.experimental_rerun()
@@ -423,7 +435,11 @@ migrate_from_csv()
 system_info = get_system_info()
 
 if system_info["missing_api_keys"]:
-    st.warning(f"Warning: Missing API keys: {', '.join(system_info['missing_api_keys'])}")
+    st.info(
+        "Hosted models need these API keys: "
+        f"{', '.join(system_info['missing_api_keys'])}. "
+        "Local Ollama models can still be used without API keys."
+    )
 
 # Call home() directly
 home()

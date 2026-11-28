@@ -80,6 +80,15 @@ def render_sidebar(skip_navigation=False):
 
 def render_navigation():
     # Render page navigation with icons.
+    course = str(
+        st.session_state.get("selected_course_tab")
+        or st.session_state.get("course")
+        or "ECE"
+    ).upper()
+    if course not in {"ECE", "ROBO", "SYE"}:
+        course = "ECE"
+    coding_page = f"pages/{course.lower()}.py"
+
     st.sidebar.markdown(
         "<style>[data-testid='stSidebarNav']{display:none;}</style>",
         unsafe_allow_html=True
@@ -91,7 +100,7 @@ def render_navigation():
 
     pages = [
         ("chatgpt.py", "🏠 Home"),
-        ("pages/01_coding_companion.py", "💻 Coding Companion"),
+        (coding_page, "💻 Coding Companion"),
         ("pages/02_project_coach.py", "📋 Project Coach"),
         ("pages/03_exam_ally.py", "📝 Exam Ally"),
         ("pages/04_interview_mentor.py", "🎤 Interview Mentor"),
@@ -103,7 +112,7 @@ def render_navigation():
     # otherwise render buttons that set `st.session_state.cur_page` and rerun.
     nav_map = {
         "chatgpt.py": "chatgpt",
-        "pages/01_coding_companion.py": "coding_companion",
+        coding_page: "coding_companion",
         "pages/02_project_coach.py": "project_coach",
         "pages/03_exam_ally.py": "exam_ally",
         "pages/04_interview_mentor.py": "interview_mentor",
