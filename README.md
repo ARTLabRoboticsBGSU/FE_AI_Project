@@ -22,25 +22,56 @@ The system is designed for classroom use: it helps instructors monitor misconcep
 
 ## Quick Start (development)
 
-1. Create and activate your Python environment (recommended: venv or conda)
+### Windows (PowerShell)
 
-```bash
-python -m venv .venv
-source .venv/Scripts/activate
-pip install -r requirements.txt
+Create a virtual environment and install the Windows dependencies:
+
+```powershell
+python -m venv feai_venv
+.\feai_venv\Scripts\python.exe -m pip install --upgrade pip
+.\feai_venv\Scripts\python.exe -m pip install -r requirements-windows.txt
 ```
 
-2. Run the app locally
+### macOS / Linux
 
-```bash
-streamlit run chatgpt.py
+Create a virtual environment and install the dependencies:
+
+```sh
+python3 -m venv feai_venv
+. feai_venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-3. Open a browser to `http://localhost:8501` and choose the Instructor Dashboard to access course analytics.
+### Start Ollama (local model)
+
+The Coding Companion defaults to the local `llama3.2:3b` model. Pull it once:
+
+```sh
+ollama pull llama3.2:3b
+```
+
+Start the Ollama desktop app, or run `ollama serve` in a separate terminal if the server is not already running. Ollama must be available when you send a chat message.
+
+### Run the FE-AI chatbot
+
+From the project root on Windows, run:
+
+```powershell
+.\feai_venv\Scripts\python.exe -m streamlit run chatgpt.py
+```
+
+On macOS / Linux, run this from the activated `feai_venv`:
+
+```sh
+python -m streamlit run chatgpt.py
+```
+
+Open `http://localhost:8501`, enter your name, and choose ECE, ROBO, or SYE. The app opens the matching course route (`/ece`, `/robo`, or `/sye`). Hosted model providers require their corresponding API keys; local Ollama does not.
 
 ## Course Configuration
 
-- Default course selection is persisted in session state; switch between `ECE`, `ROBO`, and `SYE` using the course radio control on the Instructor Dashboard.
+- Default course selection is persisted in session state; switch between `ECE`, `ROBO`, and `SYE` using the course selector in the Coding Companion.
 - Topic and subtopic lists are defined in `lib/home_views.py` — update those mappings if your syllabus differs from the defaults.
 
 ## Data & Privacy
@@ -52,17 +83,21 @@ FE-AI is intended for classroom analytics and respects student privacy guideline
 - The app includes an HTTP guard that blocks outbound HTTP by default and can be configured to allow a local Ollama daemon for on-prem embeddings.
 - If you need offline vector retrieval, ensure `scikit-learn` is available for the TF‑IDF fallback.
 
-### Locking exact environment from an existing `.venv`
+### Locking exact environment from an existing `feai_venv`
 
-If you already have a `.venv` with all required packages installed and want to produce an exact `requirements.txt` from it, run:
+If you already have a `feai_venv` with all required packages installed and want to produce an exact `requirements.txt` from it, run the matching command:
 
-```bash
-# activate the same virtualenv used for development
-source .venv/bin/activate
-pip freeze --exclude-editable > requirements.txt
+```powershell
+.\feai_venv\Scripts\python.exe -m pip freeze --exclude-editable > requirements.txt
 ```
 
-This will overwrite `requirements.txt` with exact package versions from `.venv`. Commit the updated file if you want reproducible installs.
+On macOS / Linux:
+
+```sh
+feai_venv/bin/python -m pip freeze --exclude-editable > requirements.txt
+```
+
+This will overwrite `requirements.txt` with exact package versions from `feai_venv`. Commit the updated file if you want reproducible installs.
 
 ## Authors & Contact
 
